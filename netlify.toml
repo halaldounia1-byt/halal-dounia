@@ -1,0 +1,4 @@
+[build]
+  base = "halal-dounia-github"
+  command = "npm run build"
+  publish = ".next"
