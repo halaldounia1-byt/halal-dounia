@@ -9,3 +9,4 @@
 body { background: var(--color-ivoire); color: var(--color-anthracite); font-family: var(--font-sans); }
 h1, h2, h3 { font-family: var(--font-titre); font-weight: 800; }
 :focus-visible { outline: 3px solid var(--color-or); outline-offset: 2px; }
+@keyframes flotte { 50% { transform: translateY(-10px); } }
