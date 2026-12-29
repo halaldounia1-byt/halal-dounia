@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Store } from "lucide-react";
 import { Shell } from "@/components/Shell";
-import { HeroAnimation } from "@/components/HeroAnimation";
+import { Slideshow } from "@/components/Slideshow";
 import { getCategories, searchProducts } from "@/features/catalogue/data";
 import { CategoryIcon } from "@/features/catalogue/icons";
 import { ProductGrid } from "@/features/catalogue/ui";
@@ -25,18 +25,11 @@ export default async function Home() {
   const byCategory = categories.map((c) => ({ ...c, products: products.filter((p) => p.category_id === c.id).slice(0, 4) })).filter((c) => c.products.length);
   return (
     <Shell>
-      <div className="grid gap-3 lg:grid-cols-[230px_1fr_220px]">
+      <div className="grid gap-3 lg:grid-cols-[230px_minmax(0,1fr)_200px]">
         <nav aria-label="Catégories" className="hidden rounded-xl bg-white py-2 lg:block">
           {categories.map((c) => <Link key={c.id} href={`/catalogue?categorie=${c.slug}`} className="flex items-center gap-3 px-4 py-1.5 text-sm hover:bg-menthe hover:text-profond"><CategoryIcon slug={c.slug} size={18} />{c.name}</Link>)}
         </nav>
-        <section className="flex min-h-64 flex-col items-center justify-center gap-6 rounded-xl border-b-8 border-or bg-profond p-6 text-white md:flex-row md:p-8">
-          <div className="flex-1">
-          <h1 className="max-w-md text-3xl md:text-4xl">Le marché halal de votre quartier, en ligne.</h1>
-          <p className="my-4 max-w-sm">Choisissez vos produits, puis réglez tout directement avec le commerçant.</p>
-          <Link href="/catalogue" className="w-fit rounded-lg bg-or px-5 py-3 font-semibold text-anthracite">Découvrir les produits</Link>
-          </div>
-          <HeroAnimation />
-        </section>
+        <Slideshow />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
           <Link href="/inscription" className="rounded-xl bg-white p-4"><Store className="text-vert" /><p className="mt-2 font-bold">Vendez ici</p><p className="text-sm text-gris">2 000 FCFA par mois, sans commission.</p></Link>
           <div className="rounded-xl bg-menthe p-4"><MessageCircle className="text-vert" /><p className="mt-2 font-bold">Simple et direct</p><p className="text-sm text-gris">Panier, puis message WhatsApp au commerçant.</p></div>
