@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, MessageCircle, Store } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Shell } from "@/components/Shell";
 import { Slideshow } from "@/components/Slideshow";
 import { getCategories, searchProducts } from "@/features/catalogue/data";
@@ -25,15 +25,11 @@ export default async function Home() {
   const byCategory = categories.map((c) => ({ ...c, products: products.filter((p) => p.category_id === c.id).slice(0, 4) })).filter((c) => c.products.length);
   return (
     <Shell>
-      <div className="grid gap-3 lg:grid-cols-[230px_minmax(0,1fr)_200px]">
+      <div className="grid gap-3 lg:grid-cols-[230px_minmax(0,1fr)]">
         <nav aria-label="Catégories" className="hidden rounded-xl bg-white py-2 lg:block">
           {categories.map((c) => <Link key={c.id} href={`/catalogue?categorie=${c.slug}`} className="flex items-center gap-3 px-4 py-1.5 text-sm hover:bg-menthe hover:text-profond"><CategoryIcon slug={c.slug} size={18} />{c.name}</Link>)}
         </nav>
         <Slideshow />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-          <Link href="/inscription" className="rounded-xl bg-white p-4"><Store className="text-vert" /><p className="mt-2 font-bold">Vendez ici</p><p className="text-sm text-gris">2 000 FCFA par mois, sans commission.</p></Link>
-          <div className="rounded-xl bg-menthe p-4"><MessageCircle className="text-vert" /><p className="mt-2 font-bold">Simple et direct</p><p className="text-sm text-gris">Panier, puis message WhatsApp au commerçant.</p></div>
-        </div>
       </div>
 
       <ul aria-label="Catégories" className="flex gap-3 overflow-x-auto pb-2 lg:hidden">
