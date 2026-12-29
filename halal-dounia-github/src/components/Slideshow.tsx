@@ -24,21 +24,23 @@ export function Slideshow() {
 
   return (
     <section aria-roledescription="carrousel" aria-label="Présentation de Halal Dounia" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
-      className="@container relative flex flex-col overflow-hidden rounded-xl border-b-8 border-or bg-profond text-white">
+      className="relative flex flex-col overflow-hidden rounded-xl border-b-8 border-or bg-profond text-white">
       <div className="grid flex-1">
         {slides.map((s, i) => {
           const active = i === index;
           const Title = i === 0 ? "h1" : "h2";
           return (
-            <div key={s.img} inert={!active} className={`col-start-1 row-start-1 flex flex-col transition-all duration-1000 ease-out @lg:flex-row-reverse ${active ? "opacity-100" : "translate-x-8 opacity-0"}`}>
-              <div className="relative h-56 overflow-hidden bg-ivoire @lg:h-auto @lg:min-h-96 @lg:w-1/2">
+            <div key={s.img} inert={!active} className={`col-start-1 row-start-1 flex flex-col transition-all duration-1000 ease-out ${active ? "opacity-100" : "translate-x-8 opacity-0"}`}>
+              <div className="relative aspect-[868/572] w-full overflow-hidden bg-ivoire">
+                {/* Fond flouté : remplit les côtés sans couper la photo. */}
+                <Image src={`/pub/${s.img}.webp`} alt="" aria-hidden="true" width={s.w} height={s.h} unoptimized className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
                 <Image src={`/pub/${s.img}.webp`} alt={s.alt} width={s.w} height={s.h} unoptimized priority={i === 0}
-                  className={`absolute inset-0 h-full w-full ${i < 2 ? "object-cover" : "object-contain object-bottom"} ${active ? "motion-safe:animate-[zoom_7s_ease-out_both]" : ""}`} />
+                  className={`absolute inset-0 h-full w-full object-contain ${active ? "motion-safe:animate-[zoom_7s_ease-out_both]" : ""}`} />
                 {["left-3 top-4", "right-4 top-1/3", "left-6 bottom-5"].map((pos, n) => (
                   <span key={pos} aria-hidden="true" style={{ animationDelay: `-${n}s` }} className={`absolute ${pos} size-3 rounded-br-full rounded-tl-full bg-or motion-safe:animate-[flotte_4s_ease-in-out_infinite]`} />
                 ))}
               </div>
-              <div className="flex flex-col items-start justify-center gap-4 p-6 pb-4 @lg:w-1/2">
+              <div className="flex flex-col items-start gap-3 p-5 pb-3">
                 {[
                   <Title key="t" className="text-3xl">{s.title}</Title>,
                   <p key="p">{s.text}</p>,

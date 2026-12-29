@@ -10,5 +10,5 @@ body { background: var(--color-ivoire); color: var(--color-anthracite); font-fam
 h1, h2, h3 { font-family: var(--font-titre); font-weight: 800; }
 :focus-visible { outline: 3px solid var(--color-or); outline-offset: 2px; }
 @keyframes flotte { 50% { transform: translateY(-10px); } }
-@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes zoom { from { transform: scale(0.95); } to { transform: scale(1); } }
 @keyframes pulsation { 50% { transform: scale(1.04); } }
