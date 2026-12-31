@@ -12,10 +12,10 @@ const modes = {
   nouveau: { title: "Enregistrer le mot de passe", action: updatePassword },
 };
 
-export function AuthForm({ mode }: { mode: keyof typeof modes }) {
+export function AuthForm({ mode, initialType = "client" }: { mode: keyof typeof modes; initialType?: "client" | "merchant" }) {
   const { title, action } = modes[mode];
   const [state, submit, pending] = useActionState<State, FormData>(action, {});
-  const [type, setType] = useState("client");
+  const [type, setType] = useState<string>(initialType);
   // Les champs sont contrôlés pour ne pas être vidés après une erreur.
   const [values, setValues] = useState<Record<string, string>>({});
   const field = (name: string, label: string, inputType = "text") => (
@@ -29,12 +29,17 @@ export function AuthForm({ mode }: { mode: keyof typeof modes }) {
         <form action={submit} className="space-y-4">
           {mode === "inscription" && (
             <>
-              <label className="block text-sm font-semibold">Je suis
-                <select name="account_type" value={type} onChange={(e) => setType(e.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-gris/40 bg-white px-3">
-                  <option value="client">Client</option>
-                  <option value="merchant">Commerçant</option>
-                </select>
-              </label>
+              <fieldset>
+                <legend className="mb-1 text-sm font-semibold">Je veux</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {[["client", "Acheter (client)"], ["merchant", "Vendre (commerçant)"]].map(([value, label]) => (
+                    <label key={value} className={`flex min-h-11 items-center gap-2 rounded-lg border-2 px-3 text-sm font-semibold ${type === value ? "border-vert bg-menthe" : "border-brume"}`}>
+                      <input type="radio" name="account_type" value={value} checked={type === value} onChange={() => setType(value)} />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
               {field("full_name", "Nom complet")}
               {field("phone", "Numéro WhatsApp", "tel")}
               {type === "merchant" && <>{field("business_name", "Nom de la boutique")}{field("commune", "Commune")}</>}

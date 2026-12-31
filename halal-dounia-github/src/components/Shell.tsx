@@ -5,7 +5,7 @@ import { CartLink } from "@/features/catalogue/cart";
 
 const columns = [
   { title: "Acheter", links: [["/catalogue", "Tous les produits"], ["/panier", "Mon panier"], ["/inscription", "Créer un compte"]] },
-  { title: "Vendre", links: [["/inscription", "Devenir commerçant"], ["/connexion", "Espace commerçant"]] },
+  { title: "Vendre", links: [["/inscription?type=merchant", "Devenir commerçant"], ["/connexion", "Espace commerçant"]] },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {
